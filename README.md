@@ -41,12 +41,13 @@ For business design projects and collaborations, connect through my GitHub profi
 ⭐ Thank you for visiting my portfolio!
 
 **Created by Devraj Gurjar**
+
 ## 🖼️ My Design Gallery
 
 ### Design 1 – Premium Mobile Advertisement
 
-![Premium Mobile Advertisement](Gemini_Generated_Image_2h7ke...)
+![Premium Mobile Advertisement](Gemini_Generated_Image_srmpy7srmpy7srmp.png)
 
 ### Design 2 – Professional Repair Advertisement
 
-![Mobile Repair Advertisement](Gemini_Generated_Image_srmpy...)
+![Professional Repair Advertisement](Gemini_Generated_Image_2h7kc62h7kc62h7k.png)
