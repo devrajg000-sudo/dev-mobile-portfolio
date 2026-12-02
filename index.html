@@ -3,64 +3,62 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071525">
-<title>DEV AI LAB | Poster Studio 3.0</title>
+<title>DEV AI LAB | Poster Studio 3.1</title>
 
 <style>
 *{box-sizing:border-box}
 body{
  margin:0;padding:18px 12px;
- background:#071525;color:#fff;
+ background:#071525;color:white;
  font-family:Arial,sans-serif;
 }
 header{text-align:center;margin:15px auto 25px}
 header h1{
  color:#38d5f5;font-size:clamp(28px,7vw,44px);
- margin:5px 0;letter-spacing:1px
+ letter-spacing:2px;margin:5px 0
 }
 header p{color:#b8c9dc;font-size:14px}
 .container{
- max-width:720px;margin:auto;
- background:#142943;padding:20px;
- border:1px solid #385779;border-radius:22px;
+ max-width:720px;margin:auto;padding:20px;
+ background:#142943;border:1px solid #385779;
+ border-radius:22px;
 }
 h2{font-size:20px;color:#4edbfa}
 label{
  display:block;margin:16px 0 8px;
- font-weight:bold;color:#f2dca1;
+ font-weight:bold;color:#f2dca1
 }
 input,select,textarea{
  width:100%;padding:14px;border-radius:10px;
  border:1px solid #526b8a;background:#081b2b;
- color:white;font-size:16px;outline:none;
+ color:white;font-size:16px;outline:none
 }
-textarea{min-height:90px;resize:vertical}
+textarea{min-height:95px;resize:vertical}
 input[type=file]{font-size:13px}
 button{
- width:100%;border:0;border-radius:12px;
- padding:15px;margin-top:15px;
- font-size:16px;font-weight:bold;cursor:pointer;
+ width:100%;padding:15px;margin-top:15px;
+ border:0;border-radius:12px;
  background:#19c5e7;color:#061a2d;
+ font-size:16px;font-weight:bold;
+ cursor:pointer
 }
-button.secondary{background:#d5b66a;color:#111b29}
-button:active{transform:scale(.99)}
+.secondary{background:#d5b66a;color:#111b29}
 .preview{
  margin-top:25px;padding:12px;
- background:#07111f;border-radius:15px;text-align:center;
+ background:#07111f;border-radius:15px;text-align:center
 }
 canvas{
- width:100%;height:auto;border-radius:7px;
- display:block;background:#071525;
+ display:block;width:100%;height:auto;
+ background:#071525;border-radius:7px
 }
 .note{
  font-size:12px;color:#a9bbcf;
- text-align:center;line-height:1.6;
+ text-align:center;line-height:1.6
 }
-.grid{
- display:grid;grid-template-columns:1fr 1fr;gap:12px;
-}
-.status{font-size:13px;color:#8de5ff;text-align:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.status{text-align:center;color:#8de5ff;font-size:13px}
 @media(max-width:420px){
  .container{padding:15px}
  .grid{grid-template-columns:1fr}
@@ -106,11 +104,11 @@ canvas{
 
 <div class="grid">
 <div>
-<label>Mobile Number</label>
-<input id="phone" type="tel" placeholder="Mobile number">
+<label>Customer Mobile Number</label>
+<input id="phone" type="tel" placeholder="Customer number">
 </div>
 <div>
-<label>WhatsApp Number</label>
+<label>Customer WhatsApp</label>
 <input id="whatsapp" type="tel" placeholder="WhatsApp number">
 </div>
 </div>
@@ -163,29 +161,28 @@ canvas{
 📲 SHARE POSTER
 </button>
 
-<p class="note">
-Premium Creative Designs<br>
-Powered by DEV AI LAB
-</p>
+<p class="note">Professional Designs • Powered by DEV AI LAB</p>
 
 </div>
 
 <script>
 const canvas=document.getElementById("poster");
 const ctx=canvas.getContext("2d");
+const $=id=>document.getElementById(id);
+
+const BRAND_NAME="DEV AI LAB";
+const BRAND_PHONE="8696868694";
 
 let logoImage=null;
 let shopImage=null;
 let generated=false;
 
-const $=id=>document.getElementById(id);
-
-function loadImage(input,callback){
- const file=$(input).files[0];
+function loadImage(id,callback){
+ const file=$(id).files[0];
  if(!file){callback(null);return;}
  if(file.size>8*1024*1024){
-  alert("Please use an image under 8 MB.");
-  $(input).value="";
+  alert("Please select an image under 8 MB.");
+  $(id).value="";
   return;
  }
  const reader=new FileReader();
@@ -197,7 +194,7 @@ function loadImage(input,callback){
  reader.readAsDataURL(file);
 }
 
-function themeColors(){
+function colors(){
  const themes={
   gold:["#061426","#d8b65e","#ffffff","#142e49"],
   blue:["#071b39","#31c9ff","#ffffff","#123e68"],
@@ -210,10 +207,10 @@ function themeColors(){
 
 function fitText(text,x,y,maxWidth,size,color,weight="bold"){
  ctx.fillStyle=color;
- ctx.font=weight+" "+size+"px Arial";
+ ctx.font=weight+" "+size+"px Arial, sans-serif";
  while(ctx.measureText(text).width>maxWidth && size>15){
   size-=2;
-  ctx.font=weight+" "+size+"px Arial";
+  ctx.font=weight+" "+size+"px Arial, sans-serif";
  }
  ctx.textAlign="center";
  ctx.fillText(text,x,y);
@@ -221,29 +218,28 @@ function fitText(text,x,y,maxWidth,size,color,weight="bold"){
 
 function wrapText(text,x,y,maxWidth,lineHeight,size,color){
  ctx.fillStyle=color;
- ctx.font="bold "+size+"px Arial";
+ ctx.font="bold "+size+"px Arial, sans-serif";
  ctx.textAlign="left";
- let words=text.split(/\s+/);
- let line="",lines=[];
+ let words=text.split(/\s+/),line="",lines=[];
  words.forEach(word=>{
-  let test=line?line+" "+word:word;
+  const test=line?line+" "+word:word;
   if(ctx.measureText(test).width>maxWidth && line){
    lines.push(line);line=word;
   }else line=test;
  });
  if(line)lines.push(line);
- lines.slice(0,6).forEach((item,i)=>{
+ lines.slice(0,3).forEach((item,i)=>{
   ctx.fillText(item,x,y+i*lineHeight);
  });
- return Math.min(lines.length,6)*lineHeight;
+ return Math.min(lines.length,3)*lineHeight;
 }
 
 function drawImageCover(img,x,y,w,h){
  if(!img)return;
- let scale=Math.max(w/img.width,h/img.height);
- let sw=w/scale,sh=h/scale;
- let sx=(img.width-sw)/2;
- let sy=(img.height-sh)/2;
+ const scale=Math.max(w/img.width,h/img.height);
+ const sw=w/scale,sh=h/scale;
+ const sx=(img.width-sw)/2;
+ const sy=(img.height-sh)/2;
  ctx.save();
  ctx.beginPath();
  ctx.roundRect(x,y,w,h,18);
@@ -261,13 +257,13 @@ function generatePoster(){
  }
 
  const lang=$("language").value;
- const loc=$("location").value.trim();
+ const location=$("location").value.trim();
  const services=$("services").value.trim();
  const offer=$("offer").value.trim();
  const headline=$("headline").value.trim();
  const phone=$("phone").value.trim();
  const whatsapp=$("whatsapp").value.trim();
- const [bg,accent,white,panel]=themeColors();
+ const [bg,accent,white,panel]=colors();
 
  const w=1080;
  let h=1350;
@@ -277,153 +273,163 @@ function generatePoster(){
  canvas.width=w;
  canvas.height=h;
 
+ // Background
  const gradient=ctx.createLinearGradient(0,0,w,h);
  gradient.addColorStop(0,bg);
  gradient.addColorStop(1,"#020914");
  ctx.fillStyle=gradient;
  ctx.fillRect(0,0,w,h);
 
- // Premium border
+ // Premium double border
  ctx.strokeStyle=accent;
  ctx.lineWidth=5;
  ctx.strokeRect(32,32,w-64,h-64);
  ctx.lineWidth=2;
  ctx.strokeRect(48,48,w-96,h-96);
 
- // Background decorative circles
+ // Decorative particles
  for(let i=0;i<7;i++){
   ctx.beginPath();
-  ctx.arc(100+i*145,310+(i%3)*45,12,0,Math.PI*2);
+  ctx.arc(100+i*145,260+(i%3)*45,10,0,Math.PI*2);
   ctx.fillStyle=accent;
-  ctx.globalAlpha=.2;
+  ctx.globalAlpha=.18;
   ctx.fill();
  }
  ctx.globalAlpha=1;
 
- let y=130;
+ // Fixed footer region
+ const footerY=h-215;
+ const contentBottom=footerY-45;
+
+ let y=125;
 
  // Logo
  if(logoImage){
-  const size=115;
+  const size=100;
   ctx.drawImage(logoImage,(w-size)/2,y,size,size);
-  y+=size+35;
+  y+=size+25;
  }
 
  // Category
- fitText($("category").value.toUpperCase(),w/2,y,w-160,27,accent);
- y+=85;
+ fitText($("category").value.toUpperCase(),w/2,y,w-160,26,accent);
+ y+=75;
 
- // Business title
- const maxWidth=w-150;
- let words=name.split(/\s+/),lines=[],line="";
+ // Business title - wrap safely
+ const words=name.split(/\s+/);
+ let lines=[],line="";
+ ctx.font="bold 55px Arial";
  words.forEach(word=>{
-  let test=line?line+" "+word:word;
-  ctx.font="bold 56px Arial";
-  if(ctx.measureText(test).width>maxWidth && line){
+  const test=line?line+" "+word:word;
+  if(ctx.measureText(test).width>w-160 && line){
    lines.push(line);line=word;
   }else line=test;
  });
  if(line)lines.push(line);
 
  lines.slice(0,3).forEach(t=>{
-  fitText(t,w/2,y,maxWidth,56,white);
-  y+=73;
+  fitText(t,w/2,y,w-150,55,white);
+  y+=68;
  });
- y+=10;
 
  if(headline){
-  fitText(headline,w/2,y,w-160,37,accent);
-  y+=60;
+  y+=5;
+  fitText(headline,w/2,y,w-150,34,accent);
+  y+=48;
  }
 
- // Product / Shop photo
- const imageHeight=Math.min(360,Math.round(h*.24));
+ y+=15;
+
+ // Adaptive photo height
+ const photoHeight=Math.min(330,Math.max(170,Math.round(h*.20)));
+ const serviceItems=services.split(/\n/).map(s=>s.trim()).filter(Boolean).slice(0,5);
+ const offerHeight=offer?78:0;
+ const available=contentBottom-y-photoHeight-130-offerHeight;
+ const serviceStep=Math.max(39,Math.min(55,available/Math.max(1,serviceItems.length)));
+
  if(shopImage){
-  drawImageCover(shopImage,100,y,w-200,imageHeight);
+  drawImageCover(shopImage,100,y,w-200,photoHeight);
  }else{
   ctx.fillStyle=panel;
   ctx.beginPath();
-  ctx.roundRect(100,y,w-200,imageHeight,20);
+  ctx.roundRect(100,y,w-200,photoHeight,18);
   ctx.fill();
-  ctx.textAlign="center";
-  ctx.fillStyle=accent;
-  ctx.font="bold 100px Arial";
-  ctx.fillText("✦",w/2,y+imageHeight/2);
-  ctx.fillStyle=white;
-  ctx.font="30px Arial";
-  ctx.fillText("YOUR BUSINESS",w/2,y+imageHeight/2+60);
+  fitText("✦",w/2,y+photoHeight/2+25,250,100,accent);
+  fitText("YOUR BUSINESS",w/2,y+photoHeight/2+75,500,28,white);
  }
- y+=imageHeight+65;
+ y+=photoHeight+48;
 
  // Services
- const heading=lang==="hi"?"हमारी सेवाएं":
+ const serviceHeading=lang==="hi"?"हमारी सेवाएं":
  lang==="both"?"OUR SERVICES / हमारी सेवाएं":"OUR SERVICES";
- fitText(heading,w/2,y,w-140,38,accent);
- y+=65;
+ fitText(serviceHeading,w/2,y,w-150,35,accent);
+ y+=53;
 
- const items=services.split(/\n/).map(s=>s.trim()).filter(Boolean).slice(0,5);
- ctx.textAlign="left";
-
- items.forEach(item=>{
+ serviceItems.forEach(item=>{
   ctx.fillStyle=accent;
-  ctx.font="bold 34px Arial";
-  ctx.fillText("✓",125,y);
-  const used=wrapText(item,180,y,w-290,42,31,white);
-  y+=Math.max(48,used);
+  ctx.font="bold 32px Arial";
+  ctx.textAlign="left";
+  ctx.fillText("✓",120,y);
+  const used=wrapText(item,180,y,w-300,35,29,white);
+  y+=Math.max(serviceStep,used);
  });
 
- // Offer
+ // Offer - only if it fits
  if(offer){
-  const offerY=Math.min(y+25,h-420);
+  const offerY=Math.min(y+18,contentBottom-75);
   ctx.fillStyle=accent;
   ctx.beginPath();
-  ctx.roundRect(150,offerY,w-300,85,16);
+  ctx.roundRect(150,offerY,w-300,70,15);
   ctx.fill();
-  fitText(offer,w/2,offerY+57,w-340,40,bg);
+  fitText(offer,w/2,offerY+47,w-340,37,bg);
  }
 
- // Footer position fixed
- const footerY=h-245;
+ // Footer separator
  ctx.strokeStyle=accent;
  ctx.lineWidth=2;
  ctx.beginPath();
- ctx.moveTo(100,footerY);
- ctx.lineTo(w-100,footerY);
+ ctx.moveTo(110,footerY);
+ ctx.lineTo(w-110,footerY);
  ctx.stroke();
 
- const locLabel=lang==="hi"?"स्थान: ":"LOCATION: ";
- if(loc)fitText(locLabel+loc,w/2,footerY+48,w-170,26,white,"normal");
-
- let contacts=[];
- if(phone)contacts.push("Call: "+phone);
- if(whatsapp)contacts.push("WhatsApp: "+whatsapp);
- if(contacts.length){
-  fitText(contacts.join("  |  "),w/2,footerY+92,w-150,23,white,"normal");
+ // Location
+ if(location){
+  const locationLabel=lang==="hi"?"स्थान: ":"LOCATION: ";
+  fitText(locationLabel+location,w/2,footerY+38,w-160,24,white,"normal");
  }
 
- // DEV AI LAB premium signature
+ // Customer contacts; exclude duplicate brand number
+ let contacts=[];
+ if(phone && phone.replace(/\D/g,"")!==BRAND_PHONE){
+  contacts.push("Call: "+phone);
+ }
+ if(whatsapp && whatsapp.replace(/\D/g,"")!==BRAND_PHONE){
+  contacts.push("WhatsApp: "+whatsapp);
+ }
+ if(contacts.length){
+  fitText(contacts.join("  |  "),w/2,footerY+73,w-150,21,white,"normal");
+ }
+
+ // Premium brand signature: one appearance only
  ctx.textAlign="center";
- ctx.font="bold 25px Arial";
+ ctx.font="bold 24px Arial";
  ctx.fillStyle=accent;
- ctx.fillText("✦ DEV AI LAB ✦",w/2,h-112);
+ ctx.fillText("✦ DEV AI LAB ✦",w/2,h-91);
 
- ctx.font="19px Arial";
+ ctx.font="18px Arial";
  ctx.fillStyle=white;
- ctx.fillText("8696868694",w/2,h-78);
+ ctx.fillText(BRAND_PHONE,w/2,h-62);
 
- ctx.font="15px Arial";
+ ctx.font="14px Arial";
  ctx.fillStyle=accent;
- ctx.fillText("CREATIVE DESIGN • AI POWERED",w/2,h-48);
+ ctx.fillText("CREATIVE DESIGN  •  AI POWERED",w/2,h-40);
 
  generated=true;
- $("status").textContent="Poster generated successfully!";
+ $("status").textContent="✓ Poster generated successfully!";
 }
 
 function downloadPoster(){
- if(!generated){
-  generatePoster();
-  if(!generated)return;
- }
+ if(!generated)generatePoster();
+ if(!generated)return;
  const link=document.createElement("a");
  link.download="DEV-AI-LAB-Poster.png";
  link.href=canvas.toDataURL("image/png");
@@ -431,16 +437,18 @@ function downloadPoster(){
 }
 
 async function sharePoster(){
- if(!generated){
-  generatePoster();
-  if(!generated)return;
- }
+ if(!generated)generatePoster();
+ if(!generated)return;
+
  canvas.toBlob(async blob=>{
   if(!blob)return;
   const file=new File([blob],"DEV-AI-LAB-Poster.png",{type:"image/png"});
   if(navigator.canShare && navigator.canShare({files:[file]})){
    try{
-    await navigator.share({files:[file],title:"DEV AI LAB Poster"});
+    await navigator.share({
+     files:[file],
+     title:"DEV AI LAB Poster"
+    });
    }catch(e){}
   }else{
    alert("Please download the PNG and share it manually.");
@@ -470,5 +478,6 @@ document.querySelectorAll("input,textarea,select").forEach(el=>{
 
 generatePoster();
 </script>
+
 </body>
 </html>
