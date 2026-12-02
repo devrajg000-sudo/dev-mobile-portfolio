@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Devraj AI Poster Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px;background:#071426;color:white;font-family:Arial,sans-serif}
+.container{max-width:550px;margin:auto}
+h1{color:#55d6ff;text-align:center}
+p{text-align:center;color:#b9c8d8}
+.card{background:#12243b;padding:22px;border-radius:18px;border:1px solid #294765}
+label{display:block;margin:15px 0 7px}
+input,textarea,select{width:100%;padding:13px;border-radius:9px;border:1px solid #45617e;background:#08182b;color:white;font-size:16px}
+textarea{min-height:90px}
+button{width:100%;padding:15px;margin-top:17px;border:0;border-radius:10px;background:#12bde8;color:#041526;font-size:16px;font-weight:bold}
+#output{display:none;margin-top:20px}
+#result{white-space:pre-wrap;background:#08182b;padding:15px;border-radius:10px;line-height:1.5;overflow-wrap:anywhere}
+footer{text-align:center;color:#9aabc0;margin:25px 0}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>DEVRAJ AI STUDIO</h1>
+<p>Create professional business poster prompts</p>
+<div class="card">
+<label>Business Name</label>
+<input id="business" placeholder="Enter your shop name">
+
+<label>Business Category</label>
+<select id="category">
+<option>Mobile Repairing & Electronics</option>
+<option>Restaurant & Cafe</option>
+<option>Clothing Store</option>
+<option>Beauty Salon</option>
+<option>Electronics Store</option>
+<option>Other Business</option>
+</select>
+
+<label>Location</label>
+<input id="location" placeholder="City, State">
+
+<label>Services / Products</label>
+<textarea id="services" placeholder="Enter your services"></textarea>
+
+<label>Poster Style</label>
+<select id="style">
+<option>Luxury Navy Blue and Gold</option>
+<option>Modern Blue and White</option>
+<option>Premium Black and Gold</option>
+<option>Colorful Festival Design</option>
+<option>Minimal Professional Design</option>
+</select>
+
+<label>Poster Language</label>
+<select id="language">
+<option>English</option>
+<option>Hindi</option>
+<option>English and Hindi</option>
+</select>
+
+<button onclick="generate()">GENERATE AI PROMPT</button>
+
+<div id="output">
+<h3>Your AI Poster Prompt</h3>
+<div id="result"></div>
+<button onclick="copyPrompt()">COPY PROMPT</button>
+<p id="status"></p>
+</div>
+</div>
+<footer>Created by Devraj Gurjar | AI Creative Studio</footer>
+</div>
+
+<script>
+function generate(){
+const business=document.getElementById('business').value.trim();
+const category=document.getElementById('category').value;
+const location=document.getElementById('location').value.trim();
+const services=document.getElementById('services').value.trim();
+const style=document.getElementById('style').value;
+const language=document.getElementById('language').value;
+
+if(!business || !services){
+alert("Please enter Business Name and Services.");
+return;
+}
+
+const prompt=`Create a premium, photorealistic business advertisement poster.
+
+Business Name: ${business}
+Business Category: ${category}
+Location: ${location || "Not specified"}
+Services and Products: ${services}
+Design Style: ${style}
+Poster Language: ${language}
+
+Requirements:
+- Professional commercial advertising design.
+- Attractive layout and premium visual quality.
+- Clear and readable business name.
+- Accurate spelling of all text.
+- Beautiful typography and realistic visuals.
+- Instagram portrait format, 4:5 ratio.
+- Do not invent phone numbers, offers or business details.
+
+Create an eye-catching poster suitable for social media marketing.`;
+
+document.getElementById('result').textContent=prompt;
+document.getElementById('output').style.display='block';
+document.getElementById('status').textContent="";
+}
+
+function copyPrompt(){
+const prompt=document.getElementById('result').textContent;
+if(navigator.clipboard && navigator.clipboard.writeText){
+navigator.clipboard.writeText(prompt).then(()=>{
+document.getElementById('status').textContent="Prompt copied successfully!";
+}).catch(()=>{
+fallbackCopy(prompt);
+});
+}else{
+fallbackCopy(prompt);
+}
+}
+
+function fallbackCopy(text){
+const area=document.createElement('textarea');
+area.value=text;
+document.body.appendChild(area);
+area.select();
+document.execCommand('copy');
+area.remove();
+document.getElementById('status').textContent="Prompt copied!";
+}
+</script>
+</body>
+</html>
