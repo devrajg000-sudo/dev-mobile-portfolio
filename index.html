@@ -3,232 +3,472 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Devraj AI Poster Studio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071525">
+<title>DEV AI LAB | Poster Studio 3.0</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:18px;background:#071426;color:white;font-family:Arial,sans-serif}
-.wrap{max-width:560px;margin:auto}
-h1{text-align:center;color:#55d6ff}
-.sub{text-align:center;color:#b8c8da}
-.card{background:#142943;padding:20px;border-radius:18px;border:1px solid #34516e}
-label{display:block;margin:14px 0 7px;font-weight:bold}
-input,textarea,select{width:100%;padding:13px;border-radius:9px;background:#071a2c;border:1px solid #45617e;color:white;font-size:16px}
-textarea{min-height:85px}
-button{width:100%;padding:15px;margin-top:15px;border:0;border-radius:10px;background:#16c5ed;color:#061727;font-size:16px;font-weight:bold}
-.secondary{background:#263d59;color:white}
-canvas{width:100%;height:auto;margin-top:20px;border-radius:10px;display:none}
-#download{display:none}
-.small{text-align:center;color:#a9bad0;font-size:12px}
+body{
+ margin:0;padding:18px 12px;
+ background:#071525;color:#fff;
+ font-family:Arial,sans-serif;
+}
+header{text-align:center;margin:15px auto 25px}
+header h1{
+ color:#38d5f5;font-size:clamp(28px,7vw,44px);
+ margin:5px 0;letter-spacing:1px
+}
+header p{color:#b8c9dc;font-size:14px}
+.container{
+ max-width:720px;margin:auto;
+ background:#142943;padding:20px;
+ border:1px solid #385779;border-radius:22px;
+}
+h2{font-size:20px;color:#4edbfa}
+label{
+ display:block;margin:16px 0 8px;
+ font-weight:bold;color:#f2dca1;
+}
+input,select,textarea{
+ width:100%;padding:14px;border-radius:10px;
+ border:1px solid #526b8a;background:#081b2b;
+ color:white;font-size:16px;outline:none;
+}
+textarea{min-height:90px;resize:vertical}
+input[type=file]{font-size:13px}
+button{
+ width:100%;border:0;border-radius:12px;
+ padding:15px;margin-top:15px;
+ font-size:16px;font-weight:bold;cursor:pointer;
+ background:#19c5e7;color:#061a2d;
+}
+button.secondary{background:#d5b66a;color:#111b29}
+button:active{transform:scale(.99)}
+.preview{
+ margin-top:25px;padding:12px;
+ background:#07111f;border-radius:15px;text-align:center;
+}
+canvas{
+ width:100%;height:auto;border-radius:7px;
+ display:block;background:#071525;
+}
+.note{
+ font-size:12px;color:#a9bbcf;
+ text-align:center;line-height:1.6;
+}
+.grid{
+ display:grid;grid-template-columns:1fr 1fr;gap:12px;
+}
+.status{font-size:13px;color:#8de5ff;text-align:center}
+@media(max-width:420px){
+ .container{padding:15px}
+ .grid{grid-template-columns:1fr}
+}
 </style>
 </head>
-<body>
-<div class="wrap">
-<h1>DEVRAJ POSTER STUDIO</h1>
-<p class="sub">Create & Download Business Posters</p>
 
-<div class="card">
-<label>Business Name *</label>
-<input id="business" placeholder="Your Business Name">
+<body>
+
+<header>
+<h1>DEV AI LAB</h1>
+<p>Professional Business Poster Maker</p>
+<p>हिंदी और English में शानदार पोस्टर बनाएं</p>
+</header>
+
+<div class="container">
+
+<h2>🎨 Create Your Poster</h2>
+
+<label>Poster Language / भाषा</label>
+<select id="language">
+<option value="en">English</option>
+<option value="hi">हिंदी</option>
+<option value="both" selected>Hindi + English</option>
+</select>
+
+<label>Business Name / दुकान का नाम *</label>
+<input id="business" placeholder="Enter business name">
 
 <label>Business Category</label>
 <select id="category">
 <option>Mobile Repairing & Electronics</option>
+<option>Clothing & Fashion</option>
 <option>Restaurant & Cafe</option>
-<option>Clothing Store</option>
-<option>Beauty Salon</option>
+<option>Beauty & Salon</option>
+<option>Real Estate</option>
 <option>Electronics Store</option>
 <option>Other Business</option>
 </select>
 
-<label>Location</label>
+<label>Location / पता</label>
 <input id="location" placeholder="City, State">
 
+<div class="grid">
+<div>
 <label>Mobile Number</label>
-<input id="phone" type="tel" placeholder="Your contact number">
-
+<input id="phone" type="tel" placeholder="Mobile number">
+</div>
+<div>
 <label>WhatsApp Number</label>
-<input id="whatsapp" type="tel" placeholder="WhatsApp contact">
+<input id="whatsapp" type="tel" placeholder="WhatsApp number">
+</div>
+</div>
 
-<label>Services / Products *</label>
-<textarea id="services" placeholder="Enter your services, one per line"></textarea>
+<label>Services / Products</label>
+<textarea id="services" placeholder="Enter services, one per line"></textarea>
 
-<label>Special Offer</label>
-<input id="offer" placeholder="Example: 20% OFF">
+<label>Special Offer / विशेष ऑफर</label>
+<input id="offer" placeholder="Example: 10% OFF">
 
-<label>Poster Language</label>
-<select id="language">
-<option value="English">English</option>
-<option value="Hindi">Hindi</option>
-</select>
+<label>Headline / मुख्य संदेश</label>
+<input id="headline" placeholder="Your main headline">
+
+<label>Upload Business Logo</label>
+<input type="file" id="logo" accept="image/*">
+
+<label>Upload Shop / Product Photo</label>
+<input type="file" id="photo" accept="image/*">
 
 <label>Design Theme</label>
 <select id="theme">
 <option value="gold">Luxury Gold & Navy</option>
 <option value="blue">Modern Blue</option>
-<option value="red">Premium Red</option>
+<option value="black">Premium Black & Red</option>
 <option value="green">Fresh Green</option>
+<option value="purple">Royal Purple</option>
 </select>
 
-<button onclick="makePoster()">GENERATE POSTER</button>
+<label>Poster Size</label>
+<select id="format">
+<option value="portrait">Instagram Portrait (4:5)</option>
+<option value="story">Instagram Story (9:16)</option>
+<option value="square">Square Post (1:1)</option>
+</select>
 
+<button onclick="generatePoster()">✨ GENERATE POSTER</button>
+<p id="status" class="status"></p>
+
+<div class="preview">
+<h2>Poster Preview</h2>
 <canvas id="poster" width="1080" height="1350"></canvas>
-
-<button id="download" onclick="downloadPoster()">DOWNLOAD POSTER PNG</button>
-<p class="small">Created with Devraj Poster Studio</p>
+<p class="note">Your poster preview will appear here.</p>
 </div>
+
+<button class="secondary" onclick="downloadPoster()">
+⬇ DOWNLOAD POSTER PNG
+</button>
+
+<button class="secondary" onclick="sharePoster()">
+📲 SHARE POSTER
+</button>
+
+<p class="note">
+Premium Creative Designs<br>
+Powered by DEV AI LAB
+</p>
+
 </div>
 
 <script>
-const $ = id => document.getElementById(id);
-const canvas = $("poster");
-const ctx = canvas.getContext("2d");
+const canvas=document.getElementById("poster");
+const ctx=canvas.getContext("2d");
 
-function roundRect(x,y,w,h,r,color){
- ctx.fillStyle=color;
- ctx.beginPath();
- ctx.roundRect(x,y,w,h,r);
- ctx.fill();
+let logoImage=null;
+let shopImage=null;
+let generated=false;
+
+const $=id=>document.getElementById(id);
+
+function loadImage(input,callback){
+ const file=$(input).files[0];
+ if(!file){callback(null);return;}
+ if(file.size>8*1024*1024){
+  alert("Please use an image under 8 MB.");
+  $(input).value="";
+  return;
+ }
+ const reader=new FileReader();
+ reader.onload=e=>{
+  const img=new Image();
+  img.onload=()=>callback(img);
+  img.src=e.target.result;
+ };
+ reader.readAsDataURL(file);
 }
 
-function makePoster(){
+function themeColors(){
+ const themes={
+  gold:["#061426","#d8b65e","#ffffff","#142e49"],
+  blue:["#071b39","#31c9ff","#ffffff","#123e68"],
+  black:["#101014","#ff4d52","#ffffff","#29232c"],
+  green:["#092c22","#7bdc9c","#ffffff","#164a37"],
+  purple:["#211339","#d7a8ff","#ffffff","#42245e"]
+ };
+ return themes[$("theme").value];
+}
+
+function fitText(text,x,y,maxWidth,size,color,weight="bold"){
+ ctx.fillStyle=color;
+ ctx.font=weight+" "+size+"px Arial";
+ while(ctx.measureText(text).width>maxWidth && size>15){
+  size-=2;
+  ctx.font=weight+" "+size+"px Arial";
+ }
+ ctx.textAlign="center";
+ ctx.fillText(text,x,y);
+}
+
+function wrapText(text,x,y,maxWidth,lineHeight,size,color){
+ ctx.fillStyle=color;
+ ctx.font="bold "+size+"px Arial";
+ ctx.textAlign="left";
+ let words=text.split(/\s+/);
+ let line="",lines=[];
+ words.forEach(word=>{
+  let test=line?line+" "+word:word;
+  if(ctx.measureText(test).width>maxWidth && line){
+   lines.push(line);line=word;
+  }else line=test;
+ });
+ if(line)lines.push(line);
+ lines.slice(0,6).forEach((item,i)=>{
+  ctx.fillText(item,x,y+i*lineHeight);
+ });
+ return Math.min(lines.length,6)*lineHeight;
+}
+
+function drawImageCover(img,x,y,w,h){
+ if(!img)return;
+ let scale=Math.max(w/img.width,h/img.height);
+ let sw=w/scale,sh=h/scale;
+ let sx=(img.width-sw)/2;
+ let sy=(img.height-sh)/2;
+ ctx.save();
+ ctx.beginPath();
+ ctx.roundRect(x,y,w,h,18);
+ ctx.clip();
+ ctx.drawImage(img,sx,sy,sw,sh,x,y,w,h);
+ ctx.restore();
+}
+
+function generatePoster(){
  const name=$("business").value.trim();
- const services=$("services").value.trim();
- if(!name || !services){
-  alert("Please enter Business Name and Services.");
+ if(!name){
+  alert("Please enter your Business Name.");
+  $("business").focus();
   return;
  }
 
- const themes={
-  gold:["#071426","#d9b45c","#ffffff"],
-  blue:["#061c36","#36c9f5","#ffffff"],
-  red:["#260c16","#ff6262","#ffffff"],
-  green:["#09271e","#65d9a0","#ffffff"]
- };
- const [bg,accent,white]=themes[$("theme").value];
+ const lang=$("language").value;
+ const loc=$("location").value.trim();
+ const services=$("services").value.trim();
+ const offer=$("offer").value.trim();
+ const headline=$("headline").value.trim();
+ const phone=$("phone").value.trim();
+ const whatsapp=$("whatsapp").value.trim();
+ const [bg,accent,white,panel]=themeColors();
 
- const W=1080,H=1350;
- const g=ctx.createLinearGradient(0,0,W,H);
- g.addColorStop(0,bg);
- g.addColorStop(1,"#020914");
- ctx.fillStyle=g;
- ctx.fillRect(0,0,W,H);
+ const w=1080;
+ let h=1350;
+ if($("format").value==="story")h=1920;
+ if($("format").value==="square")h=1080;
 
- // Decorative border
+ canvas.width=w;
+ canvas.height=h;
+
+ const gradient=ctx.createLinearGradient(0,0,w,h);
+ gradient.addColorStop(0,bg);
+ gradient.addColorStop(1,"#020914");
+ ctx.fillStyle=gradient;
+ ctx.fillRect(0,0,w,h);
+
+ // Premium border
  ctx.strokeStyle=accent;
  ctx.lineWidth=5;
- ctx.strokeRect(30,30,1020,1290);
+ ctx.strokeRect(32,32,w-64,h-64);
+ ctx.lineWidth=2;
+ ctx.strokeRect(48,48,w-96,h-96);
 
- // Decorative circles
- for(let i=0;i<9;i++){
+ // Background decorative circles
+ for(let i=0;i<7;i++){
   ctx.beginPath();
-  ctx.arc(100+i*115,320+(i%3)*60,12,0,Math.PI*2);
+  ctx.arc(100+i*145,310+(i%3)*45,12,0,Math.PI*2);
   ctx.fillStyle=accent;
-  ctx.globalAlpha=.3;
+  ctx.globalAlpha=.2;
   ctx.fill();
  }
  ctx.globalAlpha=1;
 
+ let y=130;
+
+ // Logo
+ if(logoImage){
+  const size=115;
+  ctx.drawImage(logoImage,(w-size)/2,y,size,size);
+  y+=size+35;
+ }
+
  // Category
- ctx.textAlign="center";
- ctx.fillStyle=accent;
- ctx.font="bold 30px Arial";
- ctx.fillText($("category").value.toUpperCase(),540,115);
+ fitText($("category").value.toUpperCase(),w/2,y,w-160,27,accent);
+ y+=85;
 
  // Business title
- ctx.fillStyle=white;
- ctx.font="bold 67px Arial";
- const words=name.toUpperCase().split(" ");
- let lines=[],line="";
+ const maxWidth=w-150;
+ let words=name.split(/\s+/),lines=[],line="";
  words.forEach(word=>{
-  const test=line ? line+" "+word : word;
-  if(ctx.measureText(test).width>900 && line){
+  let test=line?line+" "+word:word;
+  ctx.font="bold 56px Arial";
+  if(ctx.measureText(test).width>maxWidth && line){
    lines.push(line);line=word;
   }else line=test;
  });
- if(line) lines.push(line);
- lines.slice(0,3).forEach((t,i)=>{
-  ctx.fillText(t,540,220+i*83);
+ if(line)lines.push(line);
+
+ lines.slice(0,3).forEach(t=>{
+  fitText(t,w/2,y,maxWidth,56,white);
+  y+=73;
  });
+ y+=10;
 
- // Central visual
- roundRect(115,475,850,300,30,"#102d49");
- ctx.strokeStyle=accent;
- ctx.lineWidth=3;
- ctx.strokeRect(115,475,850,300);
-
- ctx.textAlign="center";
- ctx.fillStyle=accent;
- ctx.font="bold 155px Arial";
- ctx.fillText("✦",540,665);
-
- ctx.fillStyle=white;
- ctx.font="bold 36px Arial";
- ctx.fillText("QUALITY  •  SERVICE  •  TRUST",540,730);
-
- // Offer
- const offer=$("offer").value.trim();
- if(offer){
-  roundRect(210,805,660,95,20,accent);
-  ctx.fillStyle=bg;
-  ctx.font="bold 42px Arial";
-  ctx.fillText(offer.toUpperCase(),540,868);
+ if(headline){
+  fitText(headline,w/2,y,w-160,37,accent);
+  y+=60;
  }
 
- // Services
- ctx.textAlign="left";
- ctx.fillStyle=accent;
- ctx.font="bold 38px Arial";
- ctx.fillText("OUR SERVICES",105,975);
-
- const items=services.split(/\n|,/).map(x=>x.trim()).filter(Boolean).slice(0,4);
- ctx.font="32px Arial";
- ctx.fillStyle=white;
- items.forEach((item,i)=>{
+ // Product / Shop photo
+ const imageHeight=Math.min(360,Math.round(h*.24));
+ if(shopImage){
+  drawImageCover(shopImage,100,y,w-200,imageHeight);
+ }else{
+  ctx.fillStyle=panel;
+  ctx.beginPath();
+  ctx.roundRect(100,y,w-200,imageHeight,20);
+  ctx.fill();
+  ctx.textAlign="center";
   ctx.fillStyle=accent;
-  ctx.fillText("✓",110,1035+i*57);
+  ctx.font="bold 100px Arial";
+  ctx.fillText("✦",w/2,y+imageHeight/2);
   ctx.fillStyle=white;
-  ctx.fillText(item.slice(0,40),165,1035+i*57);
+  ctx.font="30px Arial";
+  ctx.fillText("YOUR BUSINESS",w/2,y+imageHeight/2+60);
+ }
+ y+=imageHeight+65;
+
+ // Services
+ const heading=lang==="hi"?"हमारी सेवाएं":
+ lang==="both"?"OUR SERVICES / हमारी सेवाएं":"OUR SERVICES";
+ fitText(heading,w/2,y,w-140,38,accent);
+ y+=65;
+
+ const items=services.split(/\n/).map(s=>s.trim()).filter(Boolean).slice(0,5);
+ ctx.textAlign="left";
+
+ items.forEach(item=>{
+  ctx.fillStyle=accent;
+  ctx.font="bold 34px Arial";
+  ctx.fillText("✓",125,y);
+  const used=wrapText(item,180,y,w-290,42,31,white);
+  y+=Math.max(48,used);
  });
 
- // Footer
+ // Offer
+ if(offer){
+  const offerY=Math.min(y+25,h-420);
+  ctx.fillStyle=accent;
+  ctx.beginPath();
+  ctx.roundRect(150,offerY,w-300,85,16);
+  ctx.fill();
+  fitText(offer,w/2,offerY+57,w-340,40,bg);
+ }
+
+ // Footer position fixed
+ const footerY=h-245;
  ctx.strokeStyle=accent;
  ctx.lineWidth=2;
  ctx.beginPath();
- ctx.moveTo(90,1270);
- ctx.lineTo(990,1270);
+ ctx.moveTo(100,footerY);
+ ctx.lineTo(w-100,footerY);
  ctx.stroke();
 
+ const locLabel=lang==="hi"?"स्थान: ":"LOCATION: ";
+ if(loc)fitText(locLabel+loc,w/2,footerY+48,w-170,26,white,"normal");
+
+ let contacts=[];
+ if(phone)contacts.push("Call: "+phone);
+ if(whatsapp)contacts.push("WhatsApp: "+whatsapp);
+ if(contacts.length){
+  fitText(contacts.join("  |  "),w/2,footerY+92,w-150,23,white,"normal");
+ }
+
+ // DEV AI LAB premium signature
  ctx.textAlign="center";
- ctx.font="bold 30px Arial";
- ctx.fillStyle=white;
- const location=$("location").value.trim();
- if(location) ctx.fillText(location.slice(0,55),540,1165);
-
- const phone=$("phone").value.trim();
- const whatsapp=$("whatsapp").value.trim();
- let contact=[];
- if(phone) contact.push("Call: "+phone);
- if(whatsapp) contact.push("WhatsApp: "+whatsapp);
- ctx.font="26px Arial";
+ ctx.font="bold 25px Arial";
  ctx.fillStyle=accent;
- ctx.fillText(contact.join("  |  ").slice(0,65),540,1230);
+ ctx.fillText("✦ DEV AI LAB ✦",w/2,h-112);
 
- ctx.font="22px Arial";
+ ctx.font="19px Arial";
  ctx.fillStyle=white;
- ctx.fillText("DESIGNED WITH DEVRAJ POSTER STUDIO",540,1305);
+ ctx.fillText("8696868694",w/2,h-78);
 
- canvas.style.display="block";
- $("download").style.display="block";
- canvas.scrollIntoView({behavior:"smooth",block:"start"});
+ ctx.font="15px Arial";
+ ctx.fillStyle=accent;
+ ctx.fillText("CREATIVE DESIGN • AI POWERED",w/2,h-48);
+
+ generated=true;
+ $("status").textContent="Poster generated successfully!";
 }
 
 function downloadPoster(){
+ if(!generated){
+  generatePoster();
+  if(!generated)return;
+ }
  const link=document.createElement("a");
- link.download="Devraj-Business-Poster.png";
+ link.download="DEV-AI-LAB-Poster.png";
  link.href=canvas.toDataURL("image/png");
  link.click();
 }
+
+async function sharePoster(){
+ if(!generated){
+  generatePoster();
+  if(!generated)return;
+ }
+ canvas.toBlob(async blob=>{
+  if(!blob)return;
+  const file=new File([blob],"DEV-AI-LAB-Poster.png",{type:"image/png"});
+  if(navigator.canShare && navigator.canShare({files:[file]})){
+   try{
+    await navigator.share({files:[file],title:"DEV AI LAB Poster"});
+   }catch(e){}
+  }else{
+   alert("Please download the PNG and share it manually.");
+  }
+ },"image/png");
+}
+
+$("logo").addEventListener("change",()=>{
+ loadImage("logo",img=>{
+  logoImage=img;
+  if(generated)generatePoster();
+ });
+});
+
+$("photo").addEventListener("change",()=>{
+ loadImage("photo",img=>{
+  shopImage=img;
+  if(generated)generatePoster();
+ });
+});
+
+document.querySelectorAll("input,textarea,select").forEach(el=>{
+ el.addEventListener("change",()=>{
+  if(el.type!=="file" && generated)generatePoster();
+ });
+});
+
+generatePoster();
 </script>
 </body>
 </html>
