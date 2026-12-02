@@ -50,4 +50,4 @@ For business design projects and collaborations, connect through my GitHub profi
 
 ### Design 2 – Professional Repair Advertisement
 
-![Professional Repair Advertisement](Gemini_Generated_Image_2h7kc62h7kc62h7k.png)
+![Professional Repair Advertisement](Gemini_Generated_Image_2h7ke62h7ke62h7k.png)
